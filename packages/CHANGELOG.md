@@ -1,5 +1,11 @@
 # @bubblesjs/antdv-next-pro
 
+## 0.4.3
+
+### Patch Changes
+
+- [#38](https://github.com/bubblesplant/antdv-next-pro/pull/38) [`2c4065c`](https://github.com/bubblesplant/antdv-next-pro/commit/2c4065c8d88d45ad803999a1ce835276d4a03bda) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 移除 npm 发布包对 Node.js 24 的安装版本限制。
+
 ## 0.4.2
 
 ### Patch Changes
