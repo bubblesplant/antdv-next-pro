@@ -2691,9 +2691,7 @@ defineExpose<
 }
 
 [data-pro-table-list-toolbar] {
-  min-height: 64px;
   margin-block-end: 0;
-  padding-block: 16px;
   box-sizing: border-box;
   flex-wrap: wrap;
 }

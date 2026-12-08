@@ -7,6 +7,7 @@ import { h, type Component } from 'vue'
 import AdaptiveProTable from '../src/adaptive-pro-table/AdaptiveProTable'
 import EditableProTable from '../src/EditableProTable.vue'
 import ProTable from '../src/ProTable.vue'
+import { ProConfigProvider } from '../src/provider'
 
 interface Row extends Record<string, unknown> {
   id: number
@@ -49,6 +50,10 @@ describe('toolbar-actions scoped slot', () => {
     const actions = wrapper.get('[data-pro-table-list-toolbar-actions]').element
     const buttons = wrapper.findAll('[data-pro-table-list-toolbar-actions] button')
     const buttonRect = (index: number) => buttons[index]!.element.getBoundingClientRect()
+    const toolbar = wrapper.get('[data-pro-table-list-toolbar]').element.getBoundingClientRect()
+    expect(toolbar.height).toBe(64)
+    expect(buttonRect(0).top - toolbar.top).toBe(16)
+    expect(toolbar.bottom - buttonRect(0).bottom).toBe(16)
     expect(getComputedStyle(actions).display).toBe('flex')
     expect(getComputedStyle(actions).alignItems).toBe('center')
     expect(buttonRect(1).left - buttonRect(0).right).toBeCloseTo(8, 1)
@@ -60,6 +65,36 @@ describe('toolbar-actions scoped slot', () => {
     expect(actions.getBoundingClientRect().right).toBeLessThanOrEqual(
       wrapper.get('[data-pro-table]').element.getBoundingClientRect().right,
     )
+  })
+
+  it('keeps smaller theme padding symmetric around a single action', async () => {
+    wrapper = mount(ProConfigProvider, {
+      attachTo: document.body,
+      props: { token: { padding: 8 } },
+      slots: {
+        default: () =>
+          h(
+            ProTable as Component,
+            {
+              columns: [{ title: 'Name', dataIndex: 'name' }],
+              dataSource: [],
+              search: false,
+              pagination: false,
+              options: false,
+            },
+            { 'toolbar-actions': () => h('button', { style: { height: '32px' } }, 'Create') },
+          ),
+      },
+    })
+    await flushPromises()
+
+    const toolbar = wrapper.get('[data-pro-table-list-toolbar]').element.getBoundingClientRect()
+    const button = wrapper
+      .get('[data-pro-table-list-toolbar-actions] button')
+      .element.getBoundingClientRect()
+    expect(toolbar.height).toBe(48)
+    expect(button.top - toolbar.top).toBe(8)
+    expect(toolbar.bottom - button.bottom).toBe(8)
   })
 
   it.each([
