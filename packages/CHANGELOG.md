@@ -1,5 +1,11 @@
 # @bubblesjs/antdv-next-pro
 
+## 0.4.4
+
+### Patch Changes
+
+- [#40](https://github.com/bubblesplant/antdv-next-pro/pull/40) [`6812aee`](https://github.com/bubblesplant/antdv-next-pro/commit/6812aeee64fd28f88abc43e69ddb7f9eb04cb2bb) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 升级 Vite+、Vitest 和 Antdv Next 等构建与测试依赖，统一 VitePress 与 Vite+ 使用的 PostCSS 版本。
+
 ## 0.4.3
 
 ### Patch Changes
