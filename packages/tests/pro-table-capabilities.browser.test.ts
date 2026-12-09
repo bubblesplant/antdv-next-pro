@@ -106,6 +106,50 @@ describe('ProTable browser capabilities', () => {
     expect(wrapper.find('[data-pro-table-pagination]').exists()).toBe(false)
   })
 
+  it.each([
+    { kind: 'standard', virtual: false, bodySelector: '.ant-table-body' },
+    { kind: 'virtual', virtual: true, bodySelector: '.ant-table-tbody-virtual-holder' },
+  ])(
+    'resets the $kind table body on pagination unless disabled',
+    async ({ virtual, bodySelector }) => {
+      const container = document.createElement('div')
+      container.style.cssText = 'height: 120px; overflow: auto; overflow-anchor: none'
+      document.body.append(container)
+      wrapper = mount(ProTable, {
+        attachTo: container,
+        props: {
+          columns: [{ title: 'Name', dataIndex: 'name', width: 480 }],
+          dataSource: Array.from({ length: 30 }, (_, id) => ({ id, name: `Row ${id}` })),
+          pagination: { defaultPageSize: 10 },
+          scroll: { x: 480, y: 100 },
+          search: false,
+          toolbar: false,
+          virtual,
+        },
+      })
+      await flushPromises()
+
+      const body = wrapper.get(bodySelector).element as HTMLElement
+      body.style.overflowAnchor = 'none'
+      container.scrollTop = 30
+      body.scrollTop = 80
+      expect(container.scrollTop).toBe(30)
+      expect(body.scrollTop).toBe(80)
+
+      await wrapper.get('.ant-pagination-item-2 a').trigger('click')
+      expect(wrapper.get('.ant-pagination-item-active').text()).toBe('2')
+      await expect.poll(() => body.scrollTop).toBe(0)
+      expect(container.scrollTop).toBe(30)
+
+      await wrapper.setProps({ scroll: { x: 480, y: 100, scrollToFirstRowOnChange: false } })
+      body.scrollTop = 80
+      await wrapper.get('.ant-pagination-item-3 a').trigger('click')
+      expect(wrapper.get('.ant-pagination-item-active').text()).toBe('3')
+      expect(body.scrollTop).toBe(80)
+      expect(container.scrollTop).toBe(30)
+    },
+  )
+
   it('updates default pagination totals when the native locale changes', async () => {
     const locale = ref(enUS)
     wrapper = mount(

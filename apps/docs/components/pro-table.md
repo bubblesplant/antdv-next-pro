@@ -257,7 +257,7 @@ const tableColumnsState = computed<ProColumnsStateConfig>(() => ({
 | `columnsState`           | `ProColumnsStateConfig`                                            | —                   | 列显隐、排序、固定与持久化，见[columnsState](#columns-state)。                                        |
 | `editable`               | `false \| EditableConfig<T>`                                       | —                   | 编辑状态及生命周期，详见[editable](#editable)。                                                       |
 | `editableKeys`           | `ProKey[]`                                                         | —                   | 受控编辑行，支持 `v-model:editable-keys`，优先于 `editable.editableKeys`。                            |
-| `scroll`                 | `{ x?: number \| string \| true; y?: number \| string }`           | —                   | 原生 [Table 滚动配置](https://www.antdv-next.com/components/table-cn)，见[选择与滚动](#selection)。   |
+| `scroll`                 | `TableProps<T>['scroll']`                                          | —                   | 原生 [Table 滚动配置](https://www.antdv-next.com/components/table-cn)，见[选择与滚动](#selection)。   |
 | `size`                   | `'small' \| 'middle' \| 'large'`                                   | `继承，否则 middle` | 表格密度，可通过工具栏切换。                                                                          |
 | `bordered`               | `boolean`                                                          | `false`             | 底层 Table 边框，卡片边框使用 `cardBordered`。                                                        |
 | `prefixCls`              | `string`                                                           | `ant-pro-table`     | 完整 ProTable 前缀；默认随 ConfigProvider 前缀变化。                                                  |
@@ -474,12 +474,13 @@ request(params: P & { current?: number; pageSize?: number; nextToken?: string },
 
 ### 选择与滚动 {#selection}
 
-| 属性                           | 类型                       | 默认值  | 说明与来源                                                                                                                                       |
-| ------------------------------ | -------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `rowSelection.alwaysShowAlert` | `boolean`                  | `false` | 没有选中行也显示选择提示。                                                                                                                       |
-| `rowSelection.*`               | `TableRowSelection<T>`     | —       | 其余行选择属性（selectedRowKeys/type/onChange/getCheckboxProps 等）见 [Table rowSelection API](https://www.antdv-next.com/components/table-cn)。 |
-| `scroll.x`                     | `number \| string \| true` | —       | 横向滚动宽度。                                                                                                                                   |
-| `scroll.y`                     | `number \| string`         | —       | 表体滚动高度。                                                                                                                                   |
+| 属性                              | 类型                       | 默认值  | 说明与来源                                                                                                                                       |
+| --------------------------------- | -------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `rowSelection.alwaysShowAlert`    | `boolean`                  | `false` | 没有选中行也显示选择提示。                                                                                                                       |
+| `rowSelection.*`                  | `TableRowSelection<T>`     | —       | 其余行选择属性（selectedRowKeys/type/onChange/getCheckboxProps 等）见 [Table rowSelection API](https://www.antdv-next.com/components/table-cn)。 |
+| `scroll.x`                        | `number \| string \| true` | —       | 横向滚动宽度。                                                                                                                                   |
+| `scroll.y`                        | `number \| string`         | —       | 表体滚动高度。                                                                                                                                   |
+| `scroll.scrollToFirstRowOnChange` | `boolean`                  | —       | 传入 `scroll` 且表体可纵向滚动时，点击内置分页默认滚回表体第一行。设为 `false` 可关闭。                                                          |
 
 ### 文案 localeText {#locale-text}
 
