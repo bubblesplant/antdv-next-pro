@@ -246,7 +246,7 @@ Continue using `renderFormItem(column, context)` for a fully custom search field
 | `columnsState`           | `ProColumnsStateConfig`                                            | —                             | Column visibility, order, pinning and persistence; see [columnsState](#columns-state).                                                     |
 | `editable`               | `false \| EditableConfig<T>`                                       | —                             | Editing state and lifecycle; see [editable](#editable).                                                                                    |
 | `editableKeys`           | `ProKey[]`                                                         | —                             | Controlled editing keys; supports `v-model:editable-keys`, overriding `editable.editableKeys`.                                             |
-| `scroll`                 | `{ x?: number \| string \| true; y?: number \| string }`           | —                             | Native [Table scroll options](https://www.antdv-next.com/components/table); see [selection and scrolling](#selection).                     |
+| `scroll`                 | `TableProps<T>['scroll']`                                          | —                             | Native [Table scroll options](https://www.antdv-next.com/components/table); see [selection and scrolling](#selection).                     |
 | `size`                   | `'small' \| 'middle' \| 'large'`                                   | `Inherited, otherwise middle` | Table density, also adjustable through toolbar controls.                                                                                   |
 | `bordered`               | `boolean`                                                          | `false`                       | Native Table border; use `cardBordered` for card borders.                                                                                  |
 | `prefixCls`              | `string`                                                           | `ant-pro-table`               | Complete ProTable prefix; the default follows ConfigProvider.                                                                              |
@@ -463,12 +463,13 @@ Remaining column properties inherit [Table Column API](https://www.antdv-next.co
 
 ### Selection and scrolling {#selection}
 
-| Property                       | Type                       | Default | Description and source                                                                                                                                    |
-| ------------------------------ | -------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rowSelection.alwaysShowAlert` | `boolean`                  | `false` | Shows selection alerts even with no selected rows.                                                                                                        |
-| `rowSelection.*`               | `TableRowSelection<T>`     | —       | Other selection properties (selectedRowKeys/type/onChange/getCheckboxProps) follow [Table rowSelection API](https://www.antdv-next.com/components/table). |
-| `scroll.x`                     | `number \| string \| true` | —       | Horizontal scrolling width.                                                                                                                               |
-| `scroll.y`                     | `number \| string`         | —       | Scrollable table-body height.                                                                                                                             |
+| Property                          | Type                       | Default | Description and source                                                                                                                                    |
+| --------------------------------- | -------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rowSelection.alwaysShowAlert`    | `boolean`                  | `false` | Shows selection alerts even with no selected rows.                                                                                                        |
+| `rowSelection.*`                  | `TableRowSelection<T>`     | —       | Other selection properties (selectedRowKeys/type/onChange/getCheckboxProps) follow [Table rowSelection API](https://www.antdv-next.com/components/table). |
+| `scroll.x`                        | `number \| string \| true` | —       | Horizontal scrolling width.                                                                                                                               |
+| `scroll.y`                        | `number \| string`         | —       | Scrollable table-body height.                                                                                                                             |
+| `scroll.scrollToFirstRowOnChange` | `boolean`                  | —       | With `scroll` set, built-in pagination returns the scrollable body to the first row by default. Set to `false` to disable.                                |
 
 ### Labels localeText {#locale-text}
 

@@ -474,6 +474,7 @@ const props = {
 }
 
 const NativeTable = Table<T>
+const nativeTableRef = shallowRef<InstanceType<typeof NativeTable>>()
 const attrs = useAttrs()
 const instance = getCurrentInstance()
 
@@ -1596,6 +1597,9 @@ function onPageChange(page: number, size: number): void {
   if (pagination) pagination.onChange?.(page, size)
   pageSize.value = size
   current.value = sizeChanged ? 1 : page
+  if (scroll && scroll.scrollToFirstRowOnChange !== false) {
+    nativeTableRef.value?.scrollTo({ top: 0 })
+  }
   emitTableChange()
   void refresh()
 }
@@ -2526,6 +2530,7 @@ defineExpose<
           >
             <RenderView :render="tableViewRender ? renderTableView : undefined">
               <NativeTable
+                ref="nativeTableRef"
                 data-pro-part="table"
                 v-bind="tableBindings"
                 :class="tableClassName"

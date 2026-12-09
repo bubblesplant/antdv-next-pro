@@ -500,7 +500,7 @@ export interface ProTableProps<
   columnsState?: ProColumnsStateConfig
   editable?: false | EditableConfig<T>
   editableKeys?: ProKey[]
-  scroll?: { x?: number | string | true; y?: number | string }
+  scroll?: TableProps<T>['scroll']
   size?: 'small' | 'middle' | 'large'
   bordered?: boolean
 }
@@ -544,7 +544,6 @@ export interface EditableProTableProps<
   columnsState?: ProColumnsStateConfig
   editable?: false | EditableConfig<T>
   editableKeys?: ProKey[]
-  scroll?: { x?: number | string | true; y?: number | string }
   size?: 'small' | 'middle' | 'large'
   bordered?: boolean
   recordCreatorProps?: false | RecordCreatorProps<T>
