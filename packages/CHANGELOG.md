@@ -1,5 +1,11 @@
 # @bubblesjs/antdv-next-pro
 
+## 0.4.5
+
+### Patch Changes
+
+- [#42](https://github.com/bubblesplant/antdv-next-pro/pull/42) [`81c083c`](https://github.com/bubblesplant/antdv-next-pro/commit/81c083cee0445d5cfd242180f5ef3a97098f8b0b) Thanks [@bubblesplant](https://github.com/bubblesplant)! - ProTable 的内置分页默认将可纵向滚动的表体滚回顶部，可通过 `scroll.scrollToFirstRowOnChange: false` 关闭。
+
 ## 0.4.4
 
 ### Patch Changes
