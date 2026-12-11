@@ -6,6 +6,9 @@
   display: flex;
   align-items: center;
 }
+[data-pro-form-submitter] {
+  gap: var(--antdv-next-pro-margin-xs, 8px);
+}
 [data-pro-overlay-footer] {
   display: flex;
   justify-content: flex-end;

@@ -27,6 +27,10 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 const style = (element: Element) => getComputedStyle(element)
+function buttonGap(container: Element) {
+  const [first, second] = container.querySelectorAll('button')
+  return second!.getBoundingClientRect().left - first!.getBoundingClientRect().right
+}
 
 describe('ProForm upstream layout alignment', () => {
   it('keeps ordinary submitters at the start without extra spacing and uses the theme gap', async () => {
@@ -41,14 +45,13 @@ describe('ProForm upstream layout alignment', () => {
     )
     await tick()
     const submitter = document.querySelector('[data-pro-form-submitter]')!
-    const actions = submitter.querySelector('.ant-space')!
+    const [reset, submit] = submitter.querySelectorAll('button')
     const submitterBounds = submitter.getBoundingClientRect()
-    const actionsBounds = actions.getBoundingClientRect()
-    expect(actionsBounds.left).toBeCloseTo(submitterBounds.left, 0)
-    expect(actionsBounds.right).toBeLessThan(submitterBounds.right)
+    expect(reset!.getBoundingClientRect().left).toBeCloseTo(submitterBounds.left, 0)
+    expect(submit!.getBoundingClientRect().right).toBeLessThan(submitterBounds.right)
     expect(style(submitter).marginTop).toBe('0px')
     expect(style(submitter).color).toBe('rgb(1, 2, 3)')
-    expect(style(actions).columnGap).toBe('11px')
+    expect(buttonGap(submitter)).toBeCloseTo(11, 0)
   })
 
   it('uses QueryFilter padding and row spacing without repeating root attrs on the inner form', async () => {
@@ -142,6 +145,7 @@ describe('ProForm upstream layout alignment', () => {
       const submitterBounds = submitter.getBoundingClientRect()
       expect(submitterBounds.left).toBeGreaterThan(footerBounds.left)
       expect(submitterBounds.right).toBeCloseTo(footerBounds.right, 0)
+      expect(buttonGap(submitter)).toBeCloseTo(8, 0)
       const button = footer.querySelector<HTMLButtonElement>('button[type="submit"]')!
       const form = document.querySelector('form')!
       expect(button.form).toBe(form)
@@ -183,6 +187,7 @@ describe('ProForm upstream layout alignment', () => {
       const submitter = footer.querySelector('[data-pro-form-submitter]')!
       expect(submitter).not.toBeNull()
       expect(style(submitter).padding).toBe('3px')
+      expect(buttonGap(submitter)).toBeCloseTo(8, 0)
       const button = footer.querySelector<HTMLButtonElement>('button[type="submit"]')!
       expect(button.form).toBe(document.querySelector('form'))
       button.click()

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { FormInstance } from 'antdv-next'
-import { Button, Form, Space, Spin } from 'antdv-next'
+import { Button, Form, Spin } from 'antdv-next'
 import {
   computed,
   h,
@@ -28,7 +28,6 @@ import {
 import type { FormRecord } from '../schema-form/utils'
 import { useFormThemeVars } from './useFormThemeVars'
 import { useOverlayFormFooter } from './useOverlayFormFooter'
-import { useProConfig } from '../provider'
 import { proFormContextKey } from './context'
 import { formProviderKey } from './providerContext'
 import type { RegisteredFormField } from './context'
@@ -148,7 +147,6 @@ const fields = new Set<RegisteredFormField>()
 const provider = inject(formProviderKey, undefined)
 const { prefix, direction, config, t } = useFormPrefix('form', () => propPrefixCls)
 const themeVars = useFormThemeVars()
-const { token } = useProConfig()
 const overlayFooter = useOverlayFormFooter()
 const formId = `pro-form-${useId()}`
 let requestSequence = 0
@@ -536,7 +534,7 @@ function finish() {
           :class="[`${prefix}-submitter`, semantic.classes.submitter]"
           :style="[themeVars, semantic.styles.submitter]"
         >
-          <Space :size="token.marginXS"><VNodeContent :content="actions" /></Space>
+          <VNodeContent :content="actions" />
         </div>
       </Teleport>
     </template>
