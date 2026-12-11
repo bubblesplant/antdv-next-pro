@@ -1,5 +1,11 @@
 # @bubblesjs/antdv-next-pro
 
+## 0.4.6
+
+### Patch Changes
+
+- [#44](https://github.com/bubblesplant/antdv-next-pro/pull/44) [`1f4e8b5`](https://github.com/bubblesplant/antdv-next-pro/commit/1f4e8b59fd96a458607d4666bafbf9ec8fe1b843) Thanks [@bubblesplant](https://github.com/bubblesplant)! - 修复 ProForm、ModalForm 和 DrawerForm 提交区的按钮间距，默认间距为 8 px，随主题的 `marginXS` 调整。
+
 ## 0.4.5
 
 ### Patch Changes
